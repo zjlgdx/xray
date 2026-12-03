@@ -8,7 +8,7 @@ setup() {
   mkdir -p "${XRF_PREFIX}/bin" "${XRF_ETC}/xray/releases/old" "${XRF_VAR}"
   ln -s "${XRF_ETC}/xray/releases/old" "${XRF_ETC}/xray/active"
   printf '%s\n' '{"log":{"access":"/var/log/xray/access.log","loglevel":"debug"}}' > "${XRF_ETC}/xray/active/00_log.json"
-  printf '%s\n' '{"inbounds":[{"streamSettings":{"network":"raw","realitySettings":{"target":"www.microsoft.com:443","shortIds":["","aaaa","bbbb"]}}}]}' > "${XRF_ETC}/xray/active/05_inbounds.json"
+  printf '%s\n' '{"inbounds":[{"streamSettings":{"network":"raw","realitySettings":{"target":"www.microsoft.com:443","shortIds":["","aaaa","bbbb"]}},"sniffing":{"enabled":true,"destOverride":["http","tls","quic"],"domainsExcluded":["domain:cftunnel.com","full:cloudflare-dns.com"]}}]}' > "${XRF_ETC}/xray/active/05_inbounds.json"
   printf '%s\n' '{"version":"v1.0.0","xray":{"uuid":"keep-me"}}' > "$(state::path)"
   cat > "$(xray::bin)" <<'SCRIPT'
 #!/usr/bin/env bash

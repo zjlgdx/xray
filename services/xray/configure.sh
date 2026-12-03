@@ -267,7 +267,11 @@ xray::render_reality_inbound() {
               shortIds: $shortIds
             }
           },
-          sniffing: {enabled: $sniff, destOverride: ["http","tls","quic"]}
+          sniffing: {
+            enabled: $sniff,
+            destOverride: ["http","tls","quic"],
+            domainsExcluded: ["domain:cftunnel.com", "full:cloudflare-dns.com"]
+          }
         }
       ]
     }' | io::atomic_write "${release_dir}/${XRAY_CONFIG_05_INBOUNDS}" 0640
