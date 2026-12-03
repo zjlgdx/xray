@@ -30,6 +30,25 @@ teardown() { cleanup_test_env; }
   [[ "$output" != *"high-risk set"* ]]
 }
 
+@test "enabled sniffing preserves Cloudflare destinations without enabling routeOnly" {
+  xray::render_reality_inbound "${TEST_TMPDIR}/release" true 0.0.0.0
+  run jq -e '.inbounds[0].sniffing |
+    .enabled == true and
+    .destOverride == ["http", "tls", "quic"] and
+    .domainsExcluded == ["domain:cftunnel.com", "full:cloudflare-dns.com"] and
+    (has("routeOnly") | not)' "${TEST_TMPDIR}/release/05_inbounds.json"
+  [ "$status" -eq 0 ]
+}
+
+@test "Cloudflare exclusions do not enable disabled sniffing" {
+  xray::render_reality_inbound "${TEST_TMPDIR}/release" false 0.0.0.0
+  run jq -e '.inbounds[0].sniffing |
+    .enabled == false and
+    .domainsExcluded == ["domain:cftunnel.com", "full:cloudflare-dns.com"] and
+    (has("routeOnly") | not)' "${TEST_TMPDIR}/release/05_inbounds.json"
+  [ "$status" -eq 0 ]
+}
+
 @test "renderer refuses missing SNI without a default target" {
   unset XRAY_SNI XRAY_REALITY_DEST
   run xray::render_reality_inbound "${TEST_TMPDIR}/release" false 0.0.0.0

@@ -600,6 +600,13 @@ credentials/log settings and a binary change with an unchanged configuration. Te
 must call production functions rather than duplicate their implementations. Keep an
 explicit distinction between mocked lifecycle tests and actual client compatibility.
 
+When changing inbound sniffing, run `tests/unit/test_configure.bats` with both
+enabled and disabled sniffing. Preserve the `domain:cftunnel.com` and
+`full:cloudflare-dns.com` destination-override exclusions without enabling global
+`routeOnly`: other clients may rely on SNI correcting a locally resolved IP.
+The upgrade fixture includes these exclusions in its byte-for-byte config
+preservation check. See `docs/xray-config-verification.md` for the network evidence.
+
 For `--version latest`, install, upgrade and lifecycle smoke use the shared resolver
 in `services/xray/install_utils.sh`. It selects the newest published, non-draft
 GitHub release by `published_at`, including prereleases. Keep pagination and failure

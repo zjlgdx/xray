@@ -29,6 +29,7 @@ The default repository is `https://github.com/zjlgdx/xray.git`. Use the host Doc
 
 ## Test areas
 
+- `unit/test_configure.bats`: Cloudflare destination-override exclusions with sniffing enabled and disabled, retaining the normal override protocols without global `routeOnly`. The upgrade preservation test includes these exclusions in its existing config checksum assertion.
 - `unit/test_reality_install_contract.bats` and `integration/test_install_flow.bats`: current single REALITY inbound, Vision flow, raw transport, explicit SNI, private state, service activation, and shared install lock.
 - `unit/test_upgrade.bats`, `unit/test_upgrade_running_binary.bats`, and `unit/test_deploy_transaction.bats`: candidate validation, config preservation, process verification, and bounded rollback.
 - `unit/test_backup_restore_contract.bats` plus backup/command tests: managed archive validation, credentials and digest requirements, shared lock, stopped/active state, and recovery on failure.
